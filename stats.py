@@ -1,0 +1,30 @@
+import numpy as np
+
+
+def variance(arr: list):
+    length = len(arr)
+    mean = np.mean(arr)
+    s = 0
+
+    for i in range(length):
+        s += (arr[i]-mean)**2
+
+    return s/(length-1)
+
+def sd(arr: list):
+    return(np.sqrt(variance(arr)))
+
+def z_score(M: float, sd: float, value: float): #z - шкала, которая преобразовывает выборку в данные, где M = 0, D = sd = 1
+    return ((value - M)/sd) # здесь считаем это значение для конкретного элемента
+
+def se(sd, n): # - стандартная ошибка среднего
+    return sd/np.sqrt(n)
+
+def t(x1, x2, m1, m2, sd1, sd2, n1, n2): #критерий t-стьюдента
+    se = np.sqrt((sd1**2/n1) + (sd2**2/n2))
+    t = ((x1-x2)-(m1-m2))/se
+    df = n1 + n2 - 2
+    return [t, df]
+
+
+print(t(45, 34, 0, 0, 9, 10, 100, 100))
