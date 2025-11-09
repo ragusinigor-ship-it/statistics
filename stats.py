@@ -26,5 +26,16 @@ def t(x1, x2, m1, m2, sd1, sd2, n1, n2): #критерий t-стьюдента
     df = n1 + n2 - 2
     return [t, df]
 
+def r(x: list, y: list, m1, m2):
+    num = 0
+    for i in range(len(x)):
+        num += (x[i]-m1)*(y[i]-m2)
+    
+    s1 = 0 
+    s2 = 0
+    for i in range(len(x)):
+        s1 += (x[i]-m1)**2
+        s2 += (y[i]-m2)**2
 
-print(t(45, 34, 0, 0, 9, 10, 100, 100))
+    den = np.sqrt(s1*s2)
+    return num/den
